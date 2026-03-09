@@ -5,33 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        h1, h2 { font-family: 'Playfair Display', serif; }
-        body { font-family: 'Quicksand', sans-serif; }
+        /* Applying Playfair Display to everything as requested */
+        * {
+            font-family: 'Playfair Display', serif !important;
+        }
     </style>
     <title>Storage Management</title>
 </head>
-<body class="bg-base-200 min-h-screen">
+<body class="bg-base-200 min-h-screen py-12">
 
-    <div class="max-w-4xl mx-auto py-12 px-4">
-        <header class="text-center mb-10">
-            <h1 class="text-4xl font-bold text-primary mb-2">Local Storage Manager</h1>
-            <p class="text-gray-500">Easily add items and save them to local storage</p>
+    <div class="max-w-6xl mx-auto px-6">
+        <header class="mb-12 text-center">
+            <h1 class="text-5xl font-bold mb-3">Local Storage Manager</h1>
+            <p class="text-lg opacity-70">Manage your product inventory locally with ease</p>
         </header>
 
-        <section class="card bg-base-100 shadow-xl p-8 mb-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <section class="card bg-base-100 shadow-2xl p-8 mb-16 border border-base-300">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
                 <div class="form-control">
-                    <label class="label"><span class="label-text font-semibold">Product Title</span></label>
-                    <input type="text" id="product-title" placeholder="e.g. iPhone 15" class="input input-bordered focus:input-primary w-full" />
+                    <label class="label"><span class="label-text font-bold text-lg">Product Title</span></label>
+                    <input type="text" id="product-title" placeholder="Enter product name" class="input input-bordered input-lg w-full focus:border-success" />
                 </div>
+                
                 <div class="form-control">
-                    <label class="label"><span class="label-text font-semibold">Price ($)</span></label>
-                    <input type="number" id="product-price" placeholder="e.g. 999" class="input input-bordered focus:input-primary w-full" />
+                    <label class="label"><span class="label-text font-bold text-lg">Product Price</span></label>
+                    <input type="number" id="product-price" placeholder="Enter price" class="input input-bordered input-lg w-full focus:border-success" />
                 </div>
-                <div class="flex items-end">
-                    <button onclick="addToLocalStorage()" class="btn btn-primary w-full text-white shadow-lg transition-transform active:scale-95">
+
+                <div>
+                    <button onclick="addToLocalStorage()" class="btn btn-success btn-lg w-full text-white shadow-lg transition-all hover:scale-105">
                         Add To Storage
                     </button>
                 </div>
@@ -39,24 +45,24 @@
         </section>
 
         <section>
-            <div class="flex justify-between items-center mb-6">
-                <h2 class="text-2xl font-bold">Stored Products</h2>
-                <button onclick="clearStorage()" class="btn btn-ghost btn-sm text-error">Clear All</button>
+            <div class="flex justify-between items-center mb-6 border-b-2 border-base-300 pb-4">
+                <h2 class="text-3xl font-bold italic">Inventory List</h2>
+                <button onclick="clearStorage()" class="btn btn-outline btn-error btn-sm uppercase tracking-widest">Clear All</button>
             </div>
-            
-            <div class="overflow-x-auto bg-base-100 rounded-box shadow-md">
-                <table class="table table-zebra w-full">
-                    <thead class="bg-base-300">
+
+            <div class="overflow-x-auto rounded-xl shadow-sm">
+                <table class="table table-lg bg-base-100 w-full">
+                    <thead class="bg-base-300 text-black text-lg">
                         <tr>
-                            <th class="w-16">#</th>
+                            <th class="py-5">No.</th>
                             <th>Product Title</th>
-                            <th>Price</th>
+                            <th> Price</th>
                         </tr>
                     </thead>
-                    <tbody id="storage-container">
-                        <tr id="empty-message">
-                            <td colspan="3" class="text-center py-10 text-gray-400 italic">No products added yet!</td>
-                        </tr>
+                    <tbody id="storage-container" class="text-xl">
+                        
+
+                      
                     </tbody>
                 </table>
             </div>
