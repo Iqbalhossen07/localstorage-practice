@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        h1, h2 { font-family: 'Playfair Display', serif; }
+        body { font-family: 'Quicksand', sans-serif; }
+    </style>
+    <title>Storage Management</title>
+</head>
+<body class="bg-base-200 min-h-screen">
+
+    <div class="max-w-4xl mx-auto py-12 px-4">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-primary mb-2">Local Storage Manager</h1>
+            <p class="text-gray-500">Easily add items and save them to local storage</p>
+        </header>
+
+        <section class="card bg-base-100 shadow-xl p-8 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-semibold">Product Title</span></label>
+                    <input type="text" id="product-title" placeholder="e.g. iPhone 15" class="input input-bordered focus:input-primary w-full" />
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-semibold">Price ($)</span></label>
+                    <input type="number" id="product-price" placeholder="e.g. 999" class="input input-bordered focus:input-primary w-full" />
+                </div>
+                <div class="flex items-end">
+                    <button onclick="addToLocalStorage()" class="btn btn-primary w-full text-white shadow-lg transition-transform active:scale-95">
+                        Add To Storage
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Stored Products</h2>
+                <button onclick="clearStorage()" class="btn btn-ghost btn-sm text-error">Clear All</button>
+            </div>
+            
+            <div class="overflow-x-auto bg-base-100 rounded-box shadow-md">
+                <table class="table table-zebra w-full">
+                    <thead class="bg-base-300">
+                        <tr>
+                            <th class="w-16">#</th>
+                            <th>Product Title</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="storage-container">
+                        <tr id="empty-message">
+                            <td colspan="3" class="text-center py-10 text-gray-400 italic">No products added yet!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script/storage.js"></script>
+</body>
+</html>
